@@ -6,7 +6,7 @@
   --fg-muted: #aaa;
   --bg: #fbfaf7;
   --rule: #e8e6e1;
-  --serif: 'EB Garamond', Georgia, serif;
+  --serif: 'Karla', sans-serif;
   --sans: 'Karla', sans-serif;
   --pad: clamp(20px, 4vw, 60px);
 }
@@ -320,3 +320,54 @@ footer {
   .about-body { grid-template-columns: 1fr; min-height: 0; }
   footer { position: static; flex-direction: column; gap: 12px; text-align: center; }
 }
+
+/* ===== REDESIGN: left rail + grid (desktop) ===== */
+:root { --fg-light: #5e5e5e; --rail: 260px; }
+.nav-name { font-family: var(--sans); font-size: 0.82rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; }
+
+@media (min-width: 901px) {
+  nav {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--rail);
+    max-width: none; margin: 0; padding: 56px 0 0 56px;
+    flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 40px;
+  }
+  .nav-links { flex-direction: column; gap: 8px; }
+  .nav-links a { font-size: 0.85rem; }
+  .nav-links a.active::after { left: -14px; top: 50%; bottom: auto; transform: translateY(-50%); }
+
+  .page-content, .front {
+    margin: 0 0 0 var(--rail); max-width: none;
+    padding: 56px 56px 96px 0;
+  }
+  .page-content > *, .works-list, .track-list { margin-left: 0; margin-right: 0; }
+  .front { min-height: calc(100vh - 60px); align-items: flex-start; justify-content: flex-start; }
+  .front-image { max-width: min(1100px, 100%); }
+
+  /* Works: columns that line up across entries */
+  .works-list { max-width: 880px; }
+  .work-entry { padding: 28px 0 32px; }
+  .work-entry:first-child { border-top: none; padding-top: 0; }
+  .work-head { display: grid; grid-template-columns: 1fr 200px 130px; gap: 24px; align-items: baseline; }
+  .work-meta { display: contents; }
+  .work-type, .work-year { font-size: 0.78rem; }
+  .work-desc { max-width: 620px; }
+
+  /* About */
+  .page-content.page-about { max-width: 1040px; }
+  .about-body { min-height: 0; align-items: start; }
+
+  /* Listen / Field */
+  .listen-project { max-width: 620px; margin-left: 0; }
+  .track-list { max-width: 720px; }
+  .contact-body { margin: 0; text-align: left; }
+
+  footer { left: var(--rail); padding-left: 0; padding-right: 56px; }
+  footer > span { display: none; }
+  .footer-links { margin-left: auto; }
+}
+
+/* single typeface */
+.work-artist, .project-name { font-size: 1.05rem; font-weight: 400; letter-spacing: 0.01em; }
+.field-track-title, .track-title { font-size: 0.95rem; font-weight: 400; }
+.contact-body .email-link { font-size: 1.05rem; font-weight: 400; }
+.player-bar .p-name { font-size: 0.85rem; }
