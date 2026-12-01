@@ -92,10 +92,6 @@ nav {
 }
 
 .front-image img { width: 100%; height: auto; display: block; }
-.front-caption {
-  margin-top: 18px; text-align: center;
-  font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--fg-light);
-}
 
 .front-image .placeholder {
   position: absolute; inset: 0;
