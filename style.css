@@ -371,3 +371,24 @@ footer {
 .field-track-title, .track-title { font-size: 0.95rem; font-weight: 400; }
 .contact-body .email-link { font-size: 1.05rem; font-weight: 400; }
 .player-bar .p-name { font-size: 0.85rem; }
+
+/* wide screens: use the full width */
+@media (min-width: 1400px) {
+  .works-list { max-width: 1480px; }
+  .work-entry {
+    display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+    column-gap: 72px; align-items: start;
+  }
+  .work-head { grid-column: 1 / -1; grid-template-columns: minmax(0, 640px) 1fr 160px; column-gap: 72px; }
+  .work-role, .work-desc { grid-column: 1; }
+  .work-images { grid-column: 2; grid-row: 2 / span 2; margin-top: 4px; }
+  .work-images img { width: 150px; height: 150px; }
+  .work-year { text-align: right; }
+
+  .page-content.page-about { max-width: 1480px; }
+  .about-body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .about-text { max-width: 560px; }
+
+  .front-image { max-width: none; width: 100%; }
+  .front-image img { max-height: calc(100vh - 140px); width: auto; max-width: 100%; }
+}
