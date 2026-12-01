@@ -116,7 +116,13 @@ nav {
 .work-entry { padding: 36px 0; border-bottom: 1px solid var(--rule); }
 .work-entry:first-child { border-top: 1px solid var(--rule); }
 
-.work-artist { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 6px; }
+.work-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 6px;
+}
+.work-artist { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; }
+.work-meta { display: flex; gap: 18px; font-size: 0.75rem; color: var(--fg-muted); white-space: nowrap; }
+.work-year { font-variant-numeric: tabular-nums; color: var(--fg-light); }
 .work-role {
   font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--fg-muted); margin-bottom: 12px;
@@ -310,5 +316,5 @@ footer {
   .hamburger { z-index: 300; }
   .gallery-grid { grid-template-columns: 1fr 1fr; }
   .project-header { flex-direction: column; align-items: flex-start; gap: 12px; }
-  footer { flex-direction: column; gap: 12px; text-align: center; }
+  footer { position: static; flex-direction: column; gap: 12px; text-align: center; }
 }
