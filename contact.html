@@ -49,11 +49,6 @@
     navLinks.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => { hamburger.classList.remove('open'); navLinks.classList.remove('open'); }); });
     const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }); }, { threshold: 0.12 });
     document.querySelectorAll('.fade').forEach(el => obs.observe(el));
-
-    document.getElementById('contactForm').addEventListener('submit', e => {
-      e.preventDefault();
-      alert('This form needs a backend service (Formspree, Netlify Forms, etc.) to send messages.');
-    });
   </script>
 
 </body>
