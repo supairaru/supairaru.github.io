@@ -410,3 +410,4 @@ ul.bullets li {
   padding-left: 18px; position: relative; margin-bottom: 4px;
 }
 ul.bullets li::before { content: '—'; position: absolute; left: 0; color: var(--fg-muted); }
+ul.bullets li.more { color: var(--fg-muted); }
